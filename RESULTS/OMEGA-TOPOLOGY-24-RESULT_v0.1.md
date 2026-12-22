@@ -14,7 +14,7 @@
 ## Key comparisons
 - Under collusion, pattern clustering exceeds COUNT by 28.67 percentage points; paired bootstrap 95% CI: +28.15 to +29.17 pp.
 - Under identity mimicry, pattern clustering exceeds claimed-root dedup by 28.90 pp; 95% CI: +28.26 to +29.54 pp.
-- Under adaptive attack, pattern clustering exceeds audit reweighting by 17.40 pp (difference from paired means); the pairwise table includes the full comparison against COUNT and claimed-root dedup.
+- Under adaptive attack, pattern clustering exceeds audit reweighting by 17.40 pp; paired bootstrap 95% CI: +15.35 to +19.39 pp.
 - In baseline, pattern clustering is slightly worse than COUNT (−0.67 pp), showing a false-positive/over-grouping cost even without collusion.
 
 ## Interpretation
