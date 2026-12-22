@@ -30,10 +30,10 @@ Paired bootstrap: 10,000 resamples over the 60 paired seeds; percentile 95% inte
 - Script: MODELS/omega_topology_24.py
 - Results: RESULTS/OMEGA-TOPOLOGY-24-RESULT_v0.1.md
 - Data: EXPERIMENTS/OMEGA-TOPOLOGY-24/
-- Local script SHA-256: 6986e0fffc99ca49e9c56c7221012956152dbd3af1f217ae5d23d908fc5333da
+- Local script SHA-256: fd50e4908177875092bb01ab0cdef92774ee66952e4437704d3fc1f6e5b5bb18
 - Results CSV SHA-256: 24bcf48ab98ddf38dc60c2f059fbfac86eeab9152ccdc2b7f2197d0e5140a691
 - Summary CSV SHA-256: 377a9d485a7ae3c5a24fbde1c09d55b8b92cd6ccd98d97eb9fc4e2ff342d1215
-- Paired CSV SHA-256: ebbd584044c0335ad9fefa07c00b1eff8da52c22ad30ded0918557fe6c5c54b1
+- Paired CSV SHA-256: a0a4d7024d6fad49bf689bea581b224ccb19046597738d029f7c7a6fd75922e3
 
 ## Limitations
 Synthetic binary-claim environment; truth is known to the simulator. The adversary is coordinated by construction. The similarity threshold is fixed and tested on the same simulated environment. Audit selection is random and, in the adaptive condition, adversary knowledge of that selection is supplied directly. No real-world source graph, strategic deception costs, partial source compromise, concept drift, or multi-round online learning is modeled. This is a mechanism test, not evidence that a real system can reliably detect collusion.
