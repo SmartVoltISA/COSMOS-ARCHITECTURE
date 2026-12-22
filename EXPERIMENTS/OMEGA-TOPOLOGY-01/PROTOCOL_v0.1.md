@@ -60,3 +60,20 @@ The program prints machine-readable JSON. No external datasets are used.
 - No electromagnetic constitutive law, dynamics, charge/current coupling, photon, or empirical prediction is derived.
 - Numerical invariance is expected from the exact algebraic identity; floating-point residuals are not evidence of a new physical effect.
 - The negative control is an intentionally corrupted incidence matrix, not a realistic physical defect model.
+
+
+---
+
+## v0.2 extension — irregular cubical subcomplex (2026-12-23)
+
+A new companion model, `MODELS/omega_topology_irregular_01.py`, tests an irregular complex rather than another periodic torus.
+
+- Universe: 4×4×4 = 64 unit cubes.
+- Fixed seed: 20261223; each cube retained when its seeded random draw exceeds 0.35.
+- The selected cubes are closed under faces, edges, and vertices; oriented boundary maps are constructed from this closure.
+- Primary identity: ∂₁∂₂ = 0; equivalent cochain identity d₁d₀ = 0.
+- Gauge-like transformation: A′ = A + d₀χ; compare d₁A′ with d₁A.
+- Replication: 20 irregular selections, seeds 9000–9019; signal seeds 12000–12019.
+- Negative control: reverse one face-edge incidence sign.
+
+This is a valid-cell-complex test, not arbitrary graph rewiring. The construction deliberately preserves compatible cell boundaries.
