@@ -67,7 +67,7 @@ def run_one(seed,hidden_rate,false_rate,audit_delay,method):
         for idx in rng.choice(len(candidates),size=min(nfalse,len(candidates)),replace=False):
             observed.add(candidates[int(idx)])
     audit_records=[]
-    for e in observed:
+    for e in sorted(observed):
         positive=e in true_edge_set
         if rng.random()<0.08:positive=not positive
         audit_records.append((e,positive))
