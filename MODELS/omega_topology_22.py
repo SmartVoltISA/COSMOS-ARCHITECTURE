@@ -67,7 +67,7 @@ def run(seed,change_rate,audit_error,delay,method):
  for b in changed:
   observed=new_truth[b] if rng.random()>=audit_error else not new_truth[b]
   audited[b]=(observed,"S0",5+delay)
- decision_time=5+delay;current=dict(initial)
+ decision_time=8;current=dict(initial)  # fixed evaluation time; delayed audits may not yet have arrived
  if method=="REPLACE_SOURCE":
   for b,(v,src,t) in audited.items():
    if t<=decision_time:current[b]=(v,not v)
