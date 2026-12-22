@@ -43,3 +43,34 @@ Do not repeat the same identity on more regular grids as if that were new eviden
 3. broken-incidence controls.
 
 Only after this structural comparison should we ask whether Ω's whole/parts/boundary/transition operators can motivate or constrain the required incidence relations.
+
+
+---
+
+## v0.2 — Irregular subcomplex extension (2026-12-23)
+
+**Companion code:** `MODELS/omega_topology_irregular_01.py`  
+**Execution:** Python 3 + NumPy, run in the analysis environment.
+
+### Main irregular realization
+
+A seeded subset retained 39 of 64 cubes and produced 117 vertices, 260 edges, and 184 faces.
+
+| Metric | Result |
+|---|---:|
+| L1(∂₁∂₂) | 0 |
+| Maximum |F′−F| | 8.881784197001252×10⁻¹⁶ |
+| rank(∂₁) | 116 |
+| rank(∂₂) | 144 |
+| b₀ | 1 |
+| b₁ | 0 |
+
+### Replication and negative control
+
+Across 20 additional irregular selections (33–46 retained cubes), every L1(∂₁∂₂) was 0; the largest gauge error was 1.7763568394002505×10⁻¹⁵.
+
+After reversing one face-edge incidence sign, L1(∂₁∂₂) became 4 and the gauge error became 0.33954713748255694.
+
+### Interpretation
+
+Irregular geometry/connectivity does not by itself destroy the identity when the selected cells are assembled into a compatible cubical complex. The invariant is guaranteed by the compatible incidence construction. This is not evidence that arbitrary graphs have gauge invariance, nor that Ω has derived the incidence hierarchy. Physical interpretation remains unresolved.
