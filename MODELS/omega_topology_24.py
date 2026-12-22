@@ -120,7 +120,7 @@ def run():
     pairs=[]
     for cond in CONDS:
         sub=df[df.condition==cond].pivot(index="seed",columns="method",values="accuracy")
-        for a,b in [("PATTERN_CLUSTER","COUNT"),("AUDIT_REWEIGHT","COUNT"),("CLAIMED_ROOT_DEDUP","COUNT"),("PATTERN_CLUSTER","CLAIMED_ROOT_DEDUP")]:
+        for a,b in [("PATTERN_CLUSTER","COUNT"),("AUDIT_REWEIGHT","COUNT"),("CLAIMED_ROOT_DEDUP","COUNT"),("PATTERN_CLUSTER","CLAIMED_ROOT_DEDUP"),("PATTERN_CLUSTER","AUDIT_REWEIGHT")]:
             diff=(sub[a]-sub[b]).to_numpy()
             boots=np.mean(rng.choice(diff,(10000,len(diff)),replace=True),axis=1)
             lo,hi=np.quantile(boots,[.025,.975])
