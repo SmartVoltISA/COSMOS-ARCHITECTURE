@@ -1,6 +1,6 @@
 # Ω-Topology-22 — Protocol v0.1
 
-**Status:** exploratory synthetic computational test; 80 paired seeds × 3 conditions × 3 revision policies = 720 runs.
+**Status:** exploratory synthetic computational test; 80 seeds × 3 conditions × 3 revision policies = 720 runs. Exact saved model executed twice; outputs byte-identical.
 
 ## Question
 How do explicit negation, cyclic rules, temporal changes, delayed audits, and source provenance affect belief revision?
@@ -11,26 +11,22 @@ How do explicit negation, cyclic rules, temporal changes, delayed audits, and so
 - Seven bidirectional dependency injections create cyclic rules.
 - Evidence is represented as Belnap pairs: TRUE, FALSE, UNKNOWN, CONFLICT.
 - Four-valued fixed-point iteration starts derived nodes at UNKNOWN.
-- At a later time, a subset of base facts changes. Audit reports arrive after a configured delay and may be wrong.
+- Base facts change at tick 5. The system is evaluated at fixed decision time, tick 8. Audits arrive at tick 5 + delay and may be wrong.
 
 ## Conditions
-| Changed base facts | Audit error | Delay |
-|---:|---:|---:|
-| 10% | 5% | 1 tick |
-| 25% | 15% | 3 ticks |
-| 40% | 25% | 6 ticks |
+| Changed base facts | Audit error | Audit delay | Available at decision tick 8? |
+|---:|---:|---:|---|
+| 10% | 5% | 1 | Yes |
+| 25% | 15% | 3 | Yes |
+| 40% | 25% | 6 | No |
 
 ## Revision policies
 - NO_REVISION: retain all original evidence.
-- REPLACE_SOURCE: replace all evidence for an audited base fact with the single audit report.
-- PROVENANCE: replace only the audited source S0 record; preserve other independent source reports and aggregate their positive/negative support.
+- REPLACE_SOURCE: replace all evidence for an audited base fact with the single audit report, if it has arrived by tick 8.
+- PROVENANCE: replace only the audited source S0 record; preserve other independent source reports and aggregate their positive/negative support, if the audit has arrived by tick 8.
 
 ## Metrics
-- State mismatches against clean-evidence oracle.
-- Impact boundary precision and recall.
-- Collateral mismatches outside the graph descendants of changed base facts.
-- UNKNOWN and CONFLICT counts.
-- Fixed-point convergence and iteration count.
+State mismatches against clean-evidence oracle; impact boundary precision and recall; collateral mismatches outside descendants of changed base facts; UNKNOWN and CONFLICT counts; fixed-point convergence and iteration count.
 
 ## Limitations
-Synthetic monotone four-valued operators with explicit negation; the evidence source model is simplified. The PROVENANCE policy assumes the audit is a correction to source S0, not a universal adjudication of all sources. The audit error probability remains nonzero. The oracle has clean current base facts, while derived claims are evaluated using the same four-valued semantics. Results are conditional on this model and do not establish general truth discovery.
+Synthetic monotone four-valued operators with explicit negation; source model is simplified. PROVENANCE assumes the audit corrects source S0, not all sources. Audit error remains nonzero. The oracle has clean current base facts; derived claims use the same four-valued semantics. Fixed decision time makes the longest-delay audit unavailable. Results are conditional on this model and do not establish general truth discovery.
