@@ -3,6 +3,10 @@
 ## Execution
 The saved Python model was executed directly: 100 seeds × 3 perturbation scenarios × 3 methods = 900 runs. Each graph contained 40 base facts and 180 derived claims.
 
+## Reproduction check
+
+On 2026-12-23, the exact committed model file was fetched from `main` and executed directly with `--replicates 100`. It completed 900 runs. The grouped means below reproduced the values recorded in this report (within displayed rounding). This verifies reproducibility of this saved implementation, not external validity of the model.
+
 ## Mean results
 
 | Scenario | Method | Affected derived | Recomputed | Mismatches | Stale affected |
