@@ -24,10 +24,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import circmean, circstd, linregress
-from sbdynt import tools
+from secular_angle_math import critical_angle, classify_angle
 
 
 def read_orbit(archive: Path, obj_hash: str, center: str):
+    from sbdynt import tools
     result = tools.read_sa_by_hash(
         obj_hash=obj_hash,
         archivefile=str(archive),
@@ -60,10 +61,10 @@ def analyze(archive: Path, particle_hash: str, center: str, outdir: Path):
 
     varpi_tp = tp["node"] + tp["arg_peri"]
     varpi_nep = nep["node"] + nep["arg_peri"]
-    theta = (varpi_tp - varpi_nep) + (tp["node"] - nep["node"])
+    theta = critical_angle(varpi_tp, tp["node"], varpi_nep, nep["node"])
 
+    label, span, theta_unwrapped = classify_angle(theta)
     theta_wrapped = np.mod(theta, 2 * np.pi)
-    theta_unwrapped = np.unwrap(theta)
     theta_deg = np.degrees(theta_wrapped)
     theta_unwrapped_deg = np.degrees(theta_unwrapped)
 
@@ -72,19 +73,9 @@ def analyze(archive: Path, particle_hash: str, center: str, outdir: Path):
         raise RuntimeError("At least three snapshots are required.")
 
     slope = linregress(t, theta_unwrapped_deg)
-    span = float(np.ptp(theta_unwrapped_deg))
     net_drift = float(theta_unwrapped_deg[-1] - theta_unwrapped_deg[0])
     circ_center = float(np.degrees(circmean(theta_wrapped, high=2*np.pi, low=0)))
     circ_sigma = float(np.degrees(circstd(theta_wrapped, high=2*np.pi, low=0)))
-
-    # Conservative finite-baseline labels; do not call bounded candidates
-    # confirmed librators.
-    if span >= 360.0:
-        label = "circulation_observed"
-    elif span <= 300.0:
-        label = "bounded_over_interval_not_proof"
-    else:
-        label = "indeterminate"
 
     outdir.mkdir(parents=True, exist_ok=True)
     safe_hash = "".join(c if c.isalnum() or c in "-_." else "_" for c in particle_hash)
