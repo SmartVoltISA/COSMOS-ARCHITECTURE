@@ -65,3 +65,16 @@ Build a reproducible particle manifest for the peak and control groups, includin
 - Spencer et al. 2026, *On the Secular Evolution of Inclinations among the Classical Belt Trans-Neptunian Objects*, DOI 10.3847/1538-3881/aeca19.
 - SBDynT source: https://github.com/small-body-dynamics/SBDynT
 - SBDynT paper: Spencer et al. 2026, *Small Body Dynamics with SBDynT: Proper Elements and Chaos Analysis*, DOI 10.3847/1538-3881/ae581c.
+
+
+## Continuation — supplied catalogue processed (2026-12-28)
+
+- Received and validated `ctno_grid_pe.csv`: 497,950 rows, 21 columns; SHA-256 `29c10a417f1d9d57ef438f27495cc679f59d353cae972c50f81d4f778e133efd`.
+- Reproduced the filtering pipeline: 41,614 eligible rows after quality, physical, region, and resonance-gap filters.
+- Built a seeded, stratified 144-particle manifest: 48 peak, 48 lower-control, 48 upper-control; 8 particles in each of 18 populated (a,e,inclination-group) strata; seed 20261228.
+- Re-ran the committed manifest builder against the supplied ZIP. The generated manifest and ID list matched the exported files byte-for-byte.
+- The catalogue does not contain mean anomaly, a reference epoch, or the planetary initial state. Thus the manifest is a reproducible catalogue selection, but it is not an integration-ready set of six-dimensional initial conditions. No REBOUND integration has been run.
+- The 144-particle sample's median g+s values are −0.01865 (peak), −0.01432 (lower control), and −0.02063 (upper control) arcsec/year. These are descriptive frequency summaries only.
+- Timescale audit: the TNO evolution paper describes a ~66 Myr long-period evolution; the SBDynT methods paper gives a table value of 0.017 arcsec/year for ±g8+s8, corresponding arithmetically to ~74.99 Myr, and separately describes the combined Neptune rate as ~70 Myr. Preserve these as distinct published approximations pending direct extraction of the planetary mode phase.
+- Updated stage gates: reproducible particle selection PASSED; exact initial conditions BLOCKED; integration and angle-history analysis NOT STARTED.
+- Full details: `RESULTS/OMEGA-SOLAR/2026-12-28_144-PARTICLE-MANIFEST-AND-DATA-GATE.md`.
